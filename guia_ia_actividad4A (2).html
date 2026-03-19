@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Uso Responsable de IA – Diseño Instruccional</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f3;
+    --cream: #f0ebe0;
+    --accent: #c8502a;
+    --accent2: #3d6b8f;
+    --accent3: #4a7c59;
+    --gold: #c4a435;
+    --muted: #7a7268;
+    --card-bg: #ffffff;
+    --border: #e0d9cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.025) 18px,
+      rgba(255,255,255,0.025) 19px
+    );
+  }
+  .header-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  header h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  header p.subtitle {
+    font-size: 0.95rem;
+    color: rgba(250,248,243,0.7);
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* ── INTRO BANNER ── */
+  .intro-banner {
+    background: var(--cream);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 3rem;
+  }
+  .intro-banner p { font-size: 0.95rem; color: var(--ink); }
+  .intro-banner strong { color: var(--accent); }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  section { margin-bottom: 3.5rem; }
+
+  /* ── PRINCIPLE CARDS ── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .principle-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .principle-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .pc-amber::before { background: var(--gold); }
+  .pc-red::before { background: var(--accent); }
+  .pc-blue::before { background: var(--accent2); }
+  .pc-green::before { background: var(--accent3); }
+  .principle-card .icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .principle-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .principle-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── TREND ACCORDION TABS ── */
+  .trend-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-btn.active-gami { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-btn.active-flip { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .tab-btn.active-story { background: var(--accent3); border-color: var(--accent3); color: #fff; }
+
+  .trend-panel { display: none; }
+  .trend-panel.visible { display: block; }
+
+  .trend-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+  }
+  .th-gami { background: var(--accent); color: #fff; }
+  .th-flip { background: var(--accent2); color: #fff; }
+  .th-story { background: var(--accent3); color: #fff; }
+  .trend-header .trend-emoji { font-size: 1.6rem; }
+  .trend-header h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; }
+  .trend-header p { font-size: 0.8rem; opacity: 0.85; margin-top: 0.1rem; }
+
+  .trend-body {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 1.6rem;
+  }
+
+  /* ── PROMPT TABLE ── */
+  .prompt-block { margin-bottom: 1.6rem; }
+  .prompt-block h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .prompt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  @media(max-width: 600px) { .prompt-row { grid-template-columns: 1fr; } }
+
+  .prompt-card {
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  .prompt-bad {
+    background: #fff5f3;
+    border: 1px solid #f5c4bc;
+  }
+  .prompt-good {
+    background: #f3f9f4;
+    border: 1px solid #b8ddc1;
+  }
+  .prompt-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+  .label-bad { color: var(--accent); }
+  .label-good { color: var(--accent3); }
+  .prompt-card p { color: var(--ink); }
+
+  /* ── CRITIQUE BOX ── */
+  .critique-box {
+    background: #fffbf0;
+    border: 1px solid #e8d89a;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.83rem;
+  }
+  .critique-box strong { color: var(--gold); }
+
+  /* ── DECISION FLOW ── */
+  .decision-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1.2rem 0;
+  }
+  .df-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--cream);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    position: relative;
+  }
+  .df-num {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.72rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .df-step strong { display: block; font-size: 0.83rem; margin-bottom: 0.15rem; }
+  .df-step span { color: var(--muted); font-size: 0.8rem; }
+
+  /* ── WARNING STRIP ── */
+  .warning-strip {
+    background: #fff5f3;
+    border: 1px solid #f5c4bc;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 1.4rem;
+    font-size: 0.83rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .warning-strip .w-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  /* ── ANALYTICS TABLE ── */
+  .analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-top: 1rem;
+  }
+  .analytics-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .analytics-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .analytics-table tr:nth-child(even) td { background: var(--cream); }
+  .analytics-table tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tag-ok { background: #d4edda; color: #2d6a3f; }
+  .tag-warn { background: #fef3cd; color: #856404; }
+  .tag-no { background: #fde8e4; color: #7d2a1a; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin: 1rem 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '○';
+    font-size: 0.85rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── CITATION BOX ── */
+  .citation-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 10px;
+    padding: 1.5rem 1.6rem;
+    font-size: 0.82rem;
+    margin-top: 1rem;
+  }
+  .citation-box h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+  .citation-box p { line-height: 1.65; margin-bottom: 0.7rem; color: rgba(250,248,243,0.85); }
+  .citation-box code {
+    background: rgba(255,255,255,0.08);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .trend-panel.visible { animation: fadeIn 0.25s ease; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-tag">Educación y Capacitación Virtual · Guía de curso</p>
+  <h1>Cómo usar la <em>IA con criterio</em><br>en tu proyecto de diseño instruccional</h1>
+  <p class="subtitle">Guía pedagógica para usar herramientas de IA como asistente — sin delegar tu juicio como diseñadora instruccional</p>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-banner">
+    <p>Esta guía <strong>no está en contra de usar IA</strong>. Está a favor de usarla bien. La IA puede ayudarte a redactar, afinar y verificar — pero <strong>las decisiones pedagógicas son tuyas</strong>: qué medir, qué vale aprender, qué es coherente con tu audiencia. Úsala a lo largo de tu curso para revisar lo que ya diseñaste, no para que diseñe por ti. <strong>La IA es un asistente, tú eres la pedagoga.</strong></p>
+  </div>
+
+  <!-- PRINCIPIOS -->
+  <section>
+    <p class="section-label">Antes de empezar</p>
+    <h2 class="section-title">4 principios para usar IA sin perder tu expertise</h2>
+    <div class="principles-grid">
+      <div class="principle-card pc-amber">
+        <div class="icon">🎯</div>
+        <h3>Tú defines el objetivo</h3>
+        <p>El objetivo de aprendizaje nace de tu análisis de la audiencia y del contexto. Tú lo piensas y lo defines — la IA solo te ayuda a redactarlo con precisión.</p>
+      </div>
+      <div class="principle-card pc-red">
+        <div class="icon">🔍</div>
+        <h3>Tú validas, no la IA</h3>
+        <p>Hay decisiones que solo tú puedes tomar: qué indicadores importan, qué umbral tiene sentido, qué riesgo es real en tu contexto. La IA no conoce a tus estudiantes. Tú sí.</p>
+      </div>
+      <div class="principle-card pc-blue">
+        <div class="icon">✍️</div>
+        <h3>Reescribe en tu voz</h3>
+        <p>Si entregas exactamente lo que generó la IA, se nota — y no demuestra tu aprendizaje. Ajusta, adapta y añade tu juicio contextual.</p>
+      </div>
+      <div class="principle-card pc-green">
+        <div class="icon">📋</div>
+        <h3>Decláralo con transparencia</h3>
+        <p>Usar IA no es incorrecto si la declaras y además la usas con criterio. El formato APA de la materia lo exige — y demuestra que eres una profesional ética. Recuerda: <strong>la IA es un asistente, tú eres la pedagoga</strong>.</p>
+      </div>
+    </div>
+  
+
+  <!-- TENDENCIAS -->
+  <section>
+    <p class="section-label">Por tendencia</p>
+    <h2 class="section-title">Prompts útiles (y trampas comunes) según tu tendencia</h2>
+
+    <div id="trend-tabs" class="trend-tabs">
+      <button class="tab-btn active-gami" onclick="showTrend('gami', this)">🎮 Gamificación</button>
+      <button class="tab-btn" onclick="showTrend('flip', this)">🔄 Flipped Learning</button>
+      <button class="tab-btn" onclick="showTrend('story', this)">📖 Storytelling</button>
+    </div>
+
+    <!-- GAMIFICACIÓN -->
+    <div id="panel-gami" class="trend-panel visible">
+      <div class="trend-header th-gami">
+        <div class="trend-emoji">🎮</div>
+        <div>
+          <h3>Gamificación</h3>
+          <p>Mecánicas, dinámicas y feedback al servicio del aprendizaje — no del entretenimiento vacío</p>
+        </div>
+      </div>
+      <div class="trend-body">
+
+        <div class="prompt-block">
+          <h4>Ejemplo de prompts</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Diseña una actividad gamificada de <em>[mi tema]</em> con puntos, badges y un leaderboard."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Tengo este objetivo de aprendizaje: <em>[pégalo]</em>. Mi audiencia son <em>[descripción]</em>. Propón 2 mecánicas de gamificación que refuercen la retroalimentación formativa, no solo la competencia. Explica por qué cada mecánica aporta al aprendizaje."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Dame la tabla de analíticas para mi actividad gamificada."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Para una actividad de gamificación con este diseño <em>[describe tu A-D-D]</em>, ¿qué 3 indicadores me ayudarían a saber si la mecánica está funcionando pedagógicamente, y no solo midiendo participación superficial? Define umbrales de alerta."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente cuando la IA te responde:</strong><br>
+          ¿Las mecánicas propuestas crean competencia o colaboración? ¿El feedback es inmediato y formativo? ¿Los badges reconocen logros de aprendizaje real o solo participación? Si la IA te propone un leaderboard, pregúntate: ¿qué impacto tiene en estudiantes con menor desempeño?
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente:</strong> Pedirle a la IA que "haga toda la ficha de misión". El resultado suena bien pero suele mezclar mecánicas sin coherencia pedagógica y proponer analíticas que no miden aprendizaje real. Úsala para generar ideas, luego tú decides qué funciona en tu contexto.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FLIPPED -->
+    <div id="panel-flip" class="trend-panel">
+      <div class="trend-header th-flip">
+        <div class="trend-emoji">🔄</div>
+        <div>
+          <h3>Flipped Learning</h3>
+          <p>La IA puede ayudarte a estructurar el "antes", pero el diseño del tiempo sincrónico es tu responsabilidad</p>
+        </div>
+      </div>
+      <div class="trend-body">
+
+        <div class="prompt-block">
+          <h4>Ejemplo de prompts</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Diseña una actividad Flipped Learning para <em>[mi tema]</em>."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Dado este objetivo: <em>[pégalo]</em>, ¿qué contenido tendría más sentido que el estudiante prepare en casa (fase 'antes')? Dame 3 opciones de recursos distintos (no solo video) y explica qué conocimiento previo activa cada uno. Mi audiencia: <em>[descripción]</em>."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Dame preguntas de activación de conocimiento para mi sesión flip."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Necesito 3 preguntas de activación para inicio de sesión sincrónica, orientadas a identificar qué tanto procesaron el recurso previo sobre <em>[tema]</em>. Las preguntas deben revelar comprensión conceptual, no memorización. Nivel educativo: <em>[contexto]</em>."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente cuando la IA te responde:</strong><br>
+          ¿El recurso "antes" realmente puede consumirse de forma autónoma? ¿Asume acceso a tecnología que tu audiencia quizás no tiene? ¿La fase "durante" (sincrónica) va más allá de revisar dudas del video — hay construcción colectiva real? ¿La secuencia A–D–D está equilibrada o sobrecarga el antes?
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente:</strong> Flipped Learning mal diseñado = "ve el video en casa y ven a clase a hacer ejercicios". La IA tiende a proponer exactamente eso. Asegúrate de que la sesión sincrónica tenga un componente que <em>no se pueda hacer solo</em>: debate, resolución colaborativa, construcción de conocimiento conjunto.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STORYTELLING -->
+    <div id="panel-story" class="trend-panel">
+      <div class="trend-header th-story">
+        <div class="trend-emoji">📖</div>
+        <div>
+          <h3>Storytelling</h3>
+          <p>La IA puede generar narrativas, pero la coherencia con el objetivo de aprendizaje la pones tú</p>
+        </div>
+      </div>
+      <div class="trend-body">
+
+        <div class="prompt-block">
+          <h4>Ejemplo de prompts</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Escríbeme una historia para enseñar <em>[mi tema]</em>."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Necesito un escenario narrativo para esta actividad instruccional: <em>[objetivo de aprendizaje]</em>. Audiencia: <em>[descripción]</em>. La historia debe generar un dilema o problema auténtico que el estudiante deba resolver usando el contenido del módulo. Que sea verosímil para <em>[contexto laboral/escolar]</em>. Dame 2 opciones de apertura narrativa."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Dame los puntos de decisión del storytelling para mi actividad."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"En mi narrativa el personaje enfrenta <em>[situación]</em>. ¿Qué 2 o 3 puntos de decisión podría enfrentar donde el estudiante deba aplicar <em>[concepto o habilidad del módulo]</em>? Para cada punto: describe la situación, las opciones posibles y qué consecuencia pedagógica tendría cada elección."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente cuando la IA te responde:</strong><br>
+          ¿El conflicto narrativo realmente requiere aplicar el contenido de aprendizaje, o la historia es solo decorativa? ¿Los personajes representan a tu audiencia real? ¿Los puntos de decisión tienen consecuencias con carga pedagógica o son solo "buena/mala elección"? ¿La historia termina o deja al estudiante con algo que reflexionar?
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente:</strong> La IA suele generar historias genéricas y con personajes sin contexto real. Si tu audiencia son enfermeras, maestras o vendedores, el escenario debe sonar a su mundo — no a un caso de libro de texto. Dale a la IA el contexto específico de tu proyecto de diseño instruccional.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANTILLAS -->
+  <section>
+    <p class="section-label">Paso 1 — Elige tu plantilla</p>
+    <h2 class="section-title">Selecciona la plantilla para planear tu actividad según la tendencia que elegiste</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1.2rem;">Cada plantilla corresponde a una tendencia. Para cada campo encontrarás un prompt — pero hay dos tipos muy distintos:</p>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1.6rem;">
+      <div style="display:flex; align-items:flex-start; gap:0.5rem; background:#f3f9f4; border:1px solid #b8ddc1; border-radius:8px; padding:0.6rem 0.9rem; font-size:0.78rem; flex:1; min-width:220px;">
+        <span style="font-size:1rem; flex-shrink:0;">🧑‍🏫</span>
+        <div><strong style="color:var(--accent3); display:block; margin-bottom:0.2rem;">Tú decides primero</strong>Analíticas, umbrales, criterios de evaluación, objetivos. Escribe tu propuesta primero — la IA verifica inconsistencias, no decide.</div>
+      </div>
+      <div style="display:flex; align-items:flex-start; gap:0.5rem; background:#f0f4ff; border:1px solid #b8c8e8; border-radius:8px; padding:0.6rem 0.9rem; font-size:0.78rem; flex:1; min-width:220px;">
+        <span style="font-size:1rem; flex-shrink:0;">🤖</span>
+        <div><strong style="color:var(--accent2); display:block; margin-bottom:0.2rem;">IA apoya la redacción</strong>Narrativas, recursos, guiones, secuencias didácticas. La IA propone opciones — tú eliges, adaptas y validas con tu criterio.</div>
+      </div>
+    </div>
+
+    <!-- PLANTILLA TABS -->
+    <div id="plantilla-tabs" class="trend-tabs" style="margin-bottom:1.5rem;">
+      <button class="tab-btn active-gami" onclick="showPlantilla('pgami', this, 'active-gami')">🎮 Gamificación</button>
+      <button class="tab-btn" onclick="showPlantilla('pflip', this, 'active-flip')">🔄 Flipped</button>
+      <button class="tab-btn" onclick="showPlantilla('pstory', this, 'active-story')">📖 Storytelling</button>
+      <button class="tab-btn" onclick="showPlantilla('padapt', this, 'active-adapt')">🧩 Adaptativo</button>
+      <button class="tab-btn" onclick="showPlantilla('panalit', this, 'active-analit')">📈 Analíticas</button>
+    </div>
+
+    <style>
+      .tab-btn.active-adapt { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+      .tab-btn.active-analit { background: #2a7a8c; border-color: #2a7a8c; color: #fff; }
+      .th-adapt { background: #7b5ea7; color: #fff; }
+      .th-analit { background: #2a7a8c; color: #fff; }
+      .plantilla-panel { display: none; }
+      .plantilla-panel.visible { display: block; animation: fadeIn 0.25s ease; }
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        align-items: start;
+      }
+      @media(max-width:620px) { .field-row { grid-template-columns: 1fr; } }
+      .field-label {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.9rem 1rem;
+        font-size: 0.82rem;
+      }
+      .field-label strong {
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-bottom: 0.3rem;
+      }
+      .field-prompt {
+        background: #f3f9f4;
+        border: 1px solid #b8ddc1;
+        border-radius: 8px;
+        padding: 0.9rem 1rem;
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+      .field-prompt strong {
+        display: block;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent3);
+        margin-bottom: 0.3rem;
+      }
+      .field-note {
+        background: #fffbf0;
+        border: 1px solid #e8d89a;
+        border-radius: 6px;
+        padding: 0.6rem 0.9rem;
+        font-size: 0.78rem;
+        color: #6b5a1a;
+        margin-top: 0.2rem;
+        grid-column: 1 / -1;
+      }
+      .field-note::before { content: '💡 '; }
+      .fields-group-title {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 1.4rem 0 0.7rem;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid var(--border);
+      }
+    </style>
+
+    <!-- ── GAMIFICACIÓN ── -->
+    <div id="panel-pgami" class="plantilla-panel visible">
+      <div class="trend-header th-gami" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">🎮</div>
+        <div><h3>Plantilla · Gamificación con propósito</h3><p>Ficha de misión — campo por campo</p></div>
+      </div>
+      <div class="trend-body">
+
+        <p class="fields-group-title">Propósito y encuadre</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Objetivo(s) observable(s)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines, la IA afina</strong>Redacté este objetivo de aprendizaje: <em>[escríbelo tú primero]</em>. ¿El verbo es observable y medible en una sola actividad? ¿Corresponde al nivel de Bloom que busco? Señala inconsistencias sin reescribirlo — yo lo ajustaré.</div>
+        </div>
+        <div class="field-note">Tú defines el nivel taxonómico y la audiencia — la IA propone la redacción. Verifica que el verbo sea realmente observable.</div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Escenario, modalidad y accesibilidad</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú decides, la IA verifica</strong>Propuse estos 2 ajustes de accesibilidad para mi actividad: <em>[escríbelos tú primero]</em>. Mi audiencia es <em>[descripción]</em> y la modalidad es <em>[sincrónica/asincrónica]</em>. ¿Son viables y suficientes? ¿Hay alguna barrera que no estoy considerando?</div>
+        </div>
+
+        <p class="fields-group-title">Sección 1 — Ficha de Misión</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Misión (reto con sentido)</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi objetivo es: <em>[pégalo]</em>. El contexto de mi audiencia es: <em>[descripción]</em>. Redacta la misión en formato "Tu desafío es __ para __" que conecte el reto con un problema real o significativo para el estudiante. Dame 2 versiones.</div>
+        </div>
+        <div class="field-note">La misión debe sonar auténtica para tu audiencia específica. Si la IA genera algo genérico, pídele que use el contexto laboral o escolar real de tus estudiantes.</div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Reglas de progreso + Reconocimiento con criterio</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi actividad gamificada tiene este objetivo: <em>[pégalo]</em>. Propón reglas de progreso en máximo 4 pasos numerados, y define un reconocimiento (insignia o etiqueta) con su umbral de logro. El reconocimiento debe estar ligado a desempeño real, no solo a completar pasos.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 3 — Evaluación</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Mini-rúbrica (3–4 criterios)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines los criterios, la IA afina los descriptores</strong>Definí estos 3 criterios para evaluar mi evidencia: <em>[escríbelos tú primero]</em>, alineados al objetivo: <em>[pégalo]</em>. Redacta descriptores observables para 4 niveles de cada criterio. Sin adjetivos vagos — cada descriptor debe describir una conducta concreta que yo pueda ver o leer.</div>
+        </div>
+        <div class="field-note">Revisa que los descriptores distingan claramente entre niveles. Si nivel 3 y nivel 4 dicen casi lo mismo, pídele que los diferencie con evidencia concreta.</div>
+
+        <p class="fields-group-title">Sección 4 — Analíticas</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tabla analíticas (evento→indicador→umbral→acción)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines los indicadores, la IA los verifica</strong>Definí estos indicadores para mi actividad gamificada: <em>[escríbelos tú primero: evento, indicador, umbral y acción]</em>. ¿Cada indicador mide aprendizaje real o solo participación? ¿Los umbrales son coherentes con el objetivo? ¿Las acciones correctivas son ejecutables? Señala lo que mejorarías sin reescribir la tabla.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── FLIPPED ── -->
+    <div id="panel-pflip" class="plantilla-panel">
+      <div class="trend-header th-flip" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">🔄</div>
+        <div><h3>Plantilla · Flipped Learning</h3><p>Preclase – En clase – Postclase — campo por campo</p></div>
+      </div>
+      <div class="trend-body">
+
+        <p class="fields-group-title">Sección 1 — Preclase</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Recurso principal + guía de estudio</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi objetivo es: <em>[pégalo]</em>. Necesito un recurso de preclase que no sea video. Propón 2 alternativas (lectura, infografía, podcast, etc.) con duración estimada y 3 preguntas guía que el estudiante responda antes de la sesión. Las preguntas deben activar reflexión, no memorización.</div>
+        </div>
+        <div class="field-note">Verifica que el recurso sea realmente autocontenido — que funcione sin tu presencia para explicarlo. Considera si tu audiencia tiene acceso offline.</div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Check rápido (quiz 3–5 ítems) + umbral de acceso</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Basado en este recurso de preclase: <em>[descríbelo]</em> y este objetivo: <em>[pégalo]</em>, genera 4 ítems de verificación de lectura nivel comprensión. Define un umbral de acceso a la sesión sincrónica (ej. ≥ 70%). Los ítems no deben poder responderse sin haber revisado el recurso.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 2 — En clase</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Actividad central + roles + gestión del tiempo</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi sesión sincrónica dura <em>[X minutos]</em> y el objetivo es: <em>[pégalo]</em>. Propón una actividad de aplicación (ABP, caso, simulación) que NO pueda hacerse en solitario — que requiera la interacción del grupo. Incluye roles para los participantes y bloques de tiempo de 10–15 minutos.</div>
+        </div>
+        <div class="field-note">La trampa más común: que la sesión presencial sea solo "resolver dudas del video". La actividad debe construir algo que no existía antes de la sesión.</div>
+
+        <p class="fields-group-title">Sección 3 — Postclase</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tarea de transferencia a contexto real</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Después de la sesión sobre <em>[tema]</em>, necesito una tarea breve de transferencia que conecte lo aprendido con el contexto real de <em>[audiencia]</em>. Máximo 30 minutos de trabajo. Debe producir una evidencia concreta, no una reflexión genérica.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 6 — Analíticas</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tabla analíticas</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines los indicadores, la IA los revisa</strong>Definí estos indicadores para mi actividad Flipped: preclase: <em>[indicador + umbral + acción]</em>, sesión: <em>[indicador + umbral + acción]</em>, postclase: <em>[indicador + umbral + acción]</em>. ¿Cada indicador mide lo que realmente importa en esa fase? ¿Las acciones son ejecutables? Señala inconsistencias.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── STORYTELLING ── -->
+    <div id="panel-pstory" class="plantilla-panel">
+      <div class="trend-header th-story" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">📖</div>
+        <div><h3>Plantilla · Storytelling Educativo</h3><p>Narrativa con propósito — campo por campo</p></div>
+      </div>
+      <div class="trend-body">
+
+        <p class="fields-group-title">Sección 1 — Estructura narrativa</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Situación inicial + personaje + conflicto</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi objetivo de aprendizaje es: <em>[pégalo]</em>. Mi audiencia son <em>[descripción real]</em>. Propón una situación inicial realista para este contexto, un personaje con el que se identifiquen, y un conflicto o dilema que solo pueda resolverse aplicando <em>[concepto/habilidad del módulo]</em>. Dame 2 opciones de apertura.</div>
+        </div>
+        <div class="field-note">El conflicto debe requerir el contenido del módulo para resolverse — no ser solo un contexto decorativo. Si la historia funciona sin el contenido de aprendizaje, no está bien integrada.</div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Giro o complicación + resolución esperada</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>En mi historia, el personaje enfrenta este conflicto: <em>[descríbelo]</em>. Propón un giro que complique la situación y obligue al estudiante a tomar una decisión usando <em>[concepto clave]</em>. Define la resolución esperada como criterios de logro observables vinculados al objetivo.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 2 — Guion instruccional (storyboard)</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Storyboard (3–5 escenas)</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Necesito estructurar un storyboard de 4 escenas para formato <em>[video/podcast/relato interactivo]</em>. Mi objetivo es: <em>[pégalo]</em>. Para cada escena indica: objetivo micro, qué hace el estudiante, y qué evidencia breve produce. La narrativa debe avanzar hacia la resolución del conflicto en cada escena.</div>
+        </div>
+        <div class="field-note">Verifica que cada escena tenga propósito didáctico propio — no solo avance narrativo. Si quitas una escena y el aprendizaje no se afecta, esa escena sobra.</div>
+
+        <p class="fields-group-title">Sección 3 — Microsecuencia A–D–D</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Antes – Durante – Después</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Tengo esta narrativa educativa: <em>[descríbela en 2–3 líneas]</em>. Diseña la microsecuencia A–D–D: Antes (cómo se activa conocimiento previo y se introduce la historia), Durante (cómo el estudiante interactúa con la narrativa y toma decisiones), Después (cómo transfiere lo aprendido más allá de la historia). Tiempo estimado para cada momento.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 6 — Analíticas</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tabla analíticas</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines los indicadores, la IA los verifica</strong>Definí estos indicadores para mi actividad de storytelling: <em>[escribe tú primero: evento, indicador, umbral, acción]</em>. ¿Mido aprendizaje real o solo acceso al recurso? ¿Los umbrales tienen sentido para mi audiencia? Señala lo que mejorarías sin reescribir.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ADAPTATIVO ── -->
+    <div id="panel-padapt" class="plantilla-panel">
+      <div class="trend-header th-adapt" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">🧩</div>
+        <div><h3>Plantilla · Aprendizaje Adaptativo</h3><p>Rutas A/B — campo por campo</p></div>
+      </div>
+      <div class="trend-body">
+
+        <p class="fields-group-title">Sección 1 — Planeación: diagnóstico y rutas</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Diagnóstico (pretest 3–5 ítems) y regla si/entonces</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi objetivo es: <em>[pégalo]</em>. Necesito un pretest de 4 ítems que identifique si el estudiante ya domina los prerequisitos. Define el umbral: si ≥ ___% → Ruta B (reto); si < ___% → Ruta A (apoyo). Los ítems deben medir conocimiento previo real, no el objetivo final.</div>
+        </div>
+        <div class="field-note">La regla si/entonces es tuya, no de la IA. Tú decides qué umbral tiene sentido para tu contexto. La IA te propone opciones, tú eliges.</div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Recursos por ruta (A: apoyo / B: reto)</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Para mi objetivo: <em>[pégalo]</em>, propón recursos diferenciados: Ruta A para estudiantes con conocimiento previo bajo (recurso de andamiaje, breve, con ejemplos concretos) y Ruta B para estudiantes con dominio previo (recurso de profundización o aplicación compleja). Especifica formato, duración y lo que activa en cada caso.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Criterios de avance/retorno entre rutas</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>En mi actividad adaptativa, ¿cuándo debería un estudiante de Ruta A poder avanzar a Ruta B, y cuándo uno de Ruta B necesita retornar a apoyo? Propón criterios observables y medibles en LMS para tomar esa decisión. Evita criterios basados solo en tiempo o en número de intentos.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 4 — Analíticas</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tabla analíticas (evento→indicador→umbral→acción)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú defines, la IA verifica coherencia</strong>Definí estos indicadores para mis dos rutas adaptativas: <em>[escribe tú primero: pretest, Ruta A, Ruta B, cambio de ruta — cada uno con umbral y acción]</em>. ¿Los umbrales son coherentes con el diagnóstico que diseñé? ¿Las acciones correctivas son específicas y ejecutables? Señala inconsistencias.</div>
+        </div>
+        <div class="field-note">La acción correctiva es lo más importante de la tabla. Si la IA solo pone "revisar con el docente", pídele que sea más específica: ¿qué revisa, cuándo, con qué recurso puente?</div>
+
+      </div>
+    </div>
+
+    <!-- ── ANALÍTICAS ── -->
+    <div id="panel-panalit" class="plantilla-panel">
+      <div class="trend-header th-analit" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">📈</div>
+        <div><h3>Plantilla · Analíticas de Aprendizaje</h3><p>Tabla evento→indicador→acción — campo por campo</p></div>
+      </div>
+      <div class="trend-body">
+
+        <p class="fields-group-title">Sección 1 — Planeación: microsecuencia A–D–D</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Microsecuencia A–D–D</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Mi actividad tiene este objetivo: <em>[pégalo]</em>, modalidad <em>[asincrónica/sincrónica]</em> y audiencia <em>[descripción]</em>. Diseña la microsecuencia A–D–D: Antes (activación), Durante (tarea central con evidencia), Después (cierre y transferencia). Para cada momento indica qué hace el estudiante y qué rastro deja en el LMS que pueda medirse.</div>
+        </div>
+        <div class="field-note">Pedir a la IA que piense en "rastros medibles en LMS" para cada momento es la clave — eso conecta directamente con tu tabla de analíticas.</div>
+
+        <p class="fields-group-title">Sección 3 — Analíticas mínimas (3–5 filas)</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Tabla completa (evento→indicador→umbral→acción→responsable→frecuencia)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú construyes la tabla, la IA la audita</strong>Construí esta tabla de analíticas para mi actividad: <em>[pega tus filas: evento, indicador, umbral, acción, responsable, frecuencia]</em>. Audita cada fila: ¿el indicador mide aprendizaje real o solo participación? ¿El umbral es un número concreto? ¿La acción es ejecutable por mí, sin soporte técnico permanente? Señala fila por fila lo que mejorarías.</div>
+        </div>
+        <div class="field-note">Revisa cada acción correctiva: ¿es concreta y ejecutable? "Enviar recordatorio" es demasiado vago. "Enviar mensaje personalizado con el recurso X y oferta de tutoría de 15 min" es accionable.</div>
+
+        <p class="fields-group-title">Sección 5 — Riesgo + mitigación y mejora continua</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Riesgo principal + mitigación + ciclo de revisión</div>
+          <div class="field-prompt"><strong>✓ IA apoya la redacción o generación</strong>Para una actividad basada en analíticas de aprendizaje en <em>[contexto: escolar/universitario/organizacional]</em>, identifica el riesgo pedagógico o técnico más probable (no el más obvio). Propón una mitigación específica y un ciclo de revisión realista dado que soy diseñadora instruccional sin soporte técnico permanente.</div>
+        </div>
+
+        <p class="fields-group-title">Sección 4 — Evaluación</p>
+        <div class="field-row">
+          <div class="field-label"><strong>Campo</strong>Evidencia + instrumento (quiz/checklist/mini-rúbrica)</div>
+          <div class="field-prompt"><strong>✓ Prompt: tú eliges la evidencia, la IA verifica la alineación</strong>Elegí esta evidencia para evaluar mi objetivo: <em>[descríbela]</em>, y este instrumento: <em>[descríbelo]</em>. Mi objetivo es: <em>[pégalo]</em>. ¿La evidencia realmente demuestra el logro del objetivo — no solo que el estudiante completó la actividad? ¿Los criterios del instrumento están alineados? Señala lo que no cierra.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</section>
+
+  <!-- ANALÍTICAS -->
+  <section>
+    <p class="section-label">Elemento obligatorio</p>
+    <h2 class="section-title">Analíticas de aprendizaje: lo que la IA suele hacer mal</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1.2rem;">Todas las tendencias requieren una tabla de analíticas. <strong>Los indicadores los defines tú</strong> — eres quien conoce qué importa aprender en tu contexto. Aquí tienes una referencia para evaluar si los que elegiste realmente miden aprendizaje:</p>
+
+    <table class="analytics-table">
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>¿Mide aprendizaje?</th>
+          <th>Qué hacer con él</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tiempo en plataforma</td>
+          <td><span class="tag tag-warn">Parcial</span></td>
+          <td>Solo si defines un umbral mínimo y máximo. Mucho tiempo puede indicar confusión, no profundidad.</td>
+        </tr>
+        <tr>
+          <td>% visualización de recurso</td>
+          <td><span class="tag tag-warn">Parcial</span></td>
+          <td>Útil para detectar quién no accedió, no para medir comprensión. Combínalo con quiz o reflexión.</td>
+        </tr>
+        <tr>
+          <td>% estudiantes que acreditan quiz</td>
+          <td><span class="tag tag-ok">Sí</span></td>
+          <td>Define umbral de alerta (ej. < 60% aprueba → revisar claridad del recurso). La IA casi nunca define el umbral.</td>
+        </tr>
+        <tr>
+          <td>Número de intentos en actividad</td>
+          <td><span class="tag tag-ok">Sí</span></td>
+          <td>Alta cantidad de reintentos = dificultad pedagógica real o instrucción confusa. Define qué harás si supera 3 intentos.</td>
+        </tr>
+        <tr>
+          <td>Interacciones en foro/chat</td>
+          <td><span class="tag tag-warn">Parcial</span></td>
+          <td>Contar mensajes no basta. Define si mides calidad (ej. respuestas que citan conceptos del módulo).</td>
+        </tr>
+        <tr>
+          <td>Puntos / badges acumulados (gamif.)</td>
+          <td><span class="tag tag-no">Depende</span></td>
+          <td>Solo si los puntos están ligados a desempeño real, no solo a completar pasos. La IA los propone vacíos de criterio.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="critique-box" style="margin-top:1.2rem;">
+      <strong>💡 La pregunta que tú debes responder antes de abrir la IA:</strong> Para cada indicador que vayas a incluir, respóndete primero: <em>"¿Qué decisión tomaré si este número baja del umbral?"</em> Si no tienes respuesta, el indicador no está listo — y la IA no puede responderla por ti.
+    </div>
+  </section>
+
+  <!-- FLUJO DE TRABAJO -->
+  <section>
+    <p class="section-label">Proceso recomendado</p>
+    <h2 class="section-title">Flujo de trabajo: IA como asistente, tú como autora</h2>
+    <div class="decision-flow">
+      <div class="df-step">
+        <div class="df-num">1</div>
+        <div>
+          <strong>Parte de tu actividad del Tema 3</strong>
+          <span>Lee tu objetivo de aprendizaje y evidencia formativa. Identifica la tendencia que mejor encaja — no la que "suena más cool".</span>
+        </div>
+      </div>
+      <div class="df-step">
+        <div class="df-num">2</div>
+        <div>
+          <strong>Usa la IA para verificar y afinar — no para decidir</strong>
+          <span>Primero tú defines: el indicador, el umbral, la mecánica, el criterio. Luego le preguntas a la IA si hay inconsistencias, no qué debería ir ahí.</span>
+        </div>
+      </div>
+      <div class="df-step">
+        <div class="df-num">3</div>
+        <div>
+          <strong>Contrasta con tu criterio pedagógico</strong>
+          <span>Aplica los conceptos de la materia: ¿lo que la IA devuelve es coherente con tu análisis de audiencia, tus objetivos y el contexto real de tu curso? Si no lo es, prevalece tu criterio.</span>
+        </div>
+      </div>
+      <div class="df-step">
+        <div class="df-num">4</div>
+        <div>
+          <strong>Redacta tú la versión final</strong>
+          <span>La justificación pedagógica, los umbrales de analíticas y la secuencia A–D–D deben tener tu voz y tu criterio contextual.</span>
+        </div>
+      </div>
+      <div class="df-step">
+        <div class="df-num">5</div>
+        <div>
+          <strong>Declara el uso de IA con formato correcto</strong>
+          <span>Usa el formato que indica la actividad: nombre del modelo, fecha, función, compañía y liga permanente.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDIE FASES -->
+  <section>
+    <p class="section-label">Modelo ADDIE</p>
+    <h2 class="section-title">IA en las fases que vienen: Desarrollo, Implementación y Evaluación</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1.8rem;">Ya trabajaste Análisis y Diseño. Aquí tienes orientación para las tres fases restantes — con énfasis en Desarrollo, donde la IA puede apoyarte más concretamente.</p>
+
+    <!-- ADDIE PILLS -->
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; align-items:center;">
+      <span style="font-size:0.72rem; color:var(--muted); font-weight:500; letter-spacing:0.1em; text-transform:uppercase; margin-right:0.3rem;">ADDIE →</span>
+      <span style="background:var(--border); color:var(--muted); font-size:0.75rem; padding:0.3rem 0.9rem; border-radius:100px; text-decoration:line-through;">Análisis</span>
+      <span style="background:var(--border); color:var(--muted); font-size:0.75rem; padding:0.3rem 0.9rem; border-radius:100px; text-decoration:line-through;">Diseño</span>
+      <span style="background:var(--accent); color:#fff; font-size:0.75rem; font-weight:500; padding:0.3rem 0.9rem; border-radius:100px;">Desarrollo ←</span>
+      <span style="background:var(--accent2); color:#fff; font-size:0.75rem; padding:0.3rem 0.9rem; border-radius:100px;">Implementación</span>
+      <span style="background:var(--accent3); color:#fff; font-size:0.75rem; padding:0.3rem 0.9rem; border-radius:100px;">Evaluación</span>
+    </div>
+
+    <!-- DESARROLLO -->
+    <div style="margin-bottom:2rem;">
+      <div class="trend-header th-gami" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">🛠️</div>
+        <div>
+          <h3>Desarrollo</h3>
+          <p>Producir los materiales, recursos y actividades que diseñaste — en Google Classroom y más allá</p>
+        </div>
+      </div>
+      <div class="trend-body">
+
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.4rem;">En esta fase construyes lo que planificaste: instrucciones, materiales de apoyo, actividades, rúbricas, guiones de video, recursos visuales. La IA puede acelerar la producción, pero no sabe qué diseñaste en fases anteriores — <strong>tú tienes que dárselo como contexto</strong>.</p>
+
+        <div class="prompt-block">
+          <h4>Generar contenido — textos e instrucciones</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Escríbeme las instrucciones para una actividad de Google Classroom sobre <em>[tema]</em>."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Tengo esta actividad diseñada: objetivo: <em>[pégalo]</em>, evidencia formativa: <em>[descríbela]</em>, modalidad: <em>[asincrónica/sincrónica]</em>, audiencia: <em>[descripción]</em>. Redacta las instrucciones para publicarla en Google Classroom. Tono claro y directo. Máximo 150 palabras. Incluye criterios de entrega."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-block">
+          <h4>Guiones de video o presentación</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Hazme un guión de video sobre <em>[tema]</em>."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Necesito un guión de 3 minutos para un video introductorio de módulo. El video debe: activar conocimiento previo sobre <em>[tema]</em>, plantear el problema o pregunta central del módulo, y motivar al estudiante a continuar. Audiencia: <em>[descripción]</em>. El tono debe ser <em>[cercano/formal/narrativo]</em>. Estructura: apertura (gancho) – desarrollo – cierre con pregunta reflexiva."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-block">
+          <h4>Revisión de coherencia con el diseño previo</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Revisa si mi actividad está bien diseñada."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Desarrollé este material: <em>[pégalo]</em> para este objetivo: <em>[pégalo]</em>. Actúa como revisora crítica: ¿el material realmente permite alcanzar el objetivo o solo lo roza? ¿Hay supuestos de conocimiento previo que no se han trabajado? ¿Las instrucciones funcionan sin que yo esté presente? Dame inconsistencias concretas — no reescribas el material."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-block">
+          <h4>Recursos visuales y apoyo multimedia</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Diseña una infografía sobre <em>[tema]</em>."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Necesito estructurar el contenido de una infografía para apoyar esta actividad: <em>[descripción]</em>. El recurso debe comunicar <em>[máximo 3 ideas clave]</em> de forma visual y sin texto excesivo. Dame una propuesta de estructura: qué va en cada bloque visual, en qué orden se lee y qué idea ancla cada sección. Yo haré el diseño en Canva."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente en todo lo que genera la IA en Desarrollo:</strong><br>
+          ¿El material generado es coherente con el objetivo que definiste en Diseño? ¿El nivel de complejidad corresponde a tu audiencia real? ¿Las instrucciones son autocontenidas — funcionan sin que tú estés presente para explicar? ¿El tono es apropiado para tu contexto (escolar, universitario, organizacional)?
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente en Desarrollo:</strong> Generar materiales "de cero" con IA sin anclarlos al diseño previo. El resultado puede verse completo pero no estar alineado con el objetivo ni con la evidencia formativa que ya definiste. Siempre dale a la IA el contexto de tu análisis y diseño — no empieces desde cero con ella.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- IMPLEMENTACIÓN -->
+    <div style="margin-bottom:2rem;">
+      <div class="trend-header th-flip" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">🚀</div>
+        <div>
+          <h3>Implementación</h3>
+          <p>Planear cómo se pondría en marcha el curso — anticipar escenarios, roles y contingencias</p>
+        </div>
+      </div>
+      <div class="trend-body">
+        <p style="font-size:0.85rem; margin-bottom:1.4rem;">En esta fase <strong>no ejecutas el curso, lo planeas en detalle</strong>: cómo se lanzaría, quién facilita, cómo se comunica a los estudiantes, qué pasa si algo falla. La IA puede ayudarte a anticipar escenarios y redactar esa propuesta — pero las decisiones sobre tu contexto real son tuyas.</p>
+
+        <div class="prompt-block">
+          <h4>Prompts para planear la implementación</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Dime cómo implementar mi curso en Google Classroom."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Diseñé este plan de implementación para mi curso: <em>[descríbelo: lanzamiento, rol del facilitador, contingencias]</em>. Audiencia: <em>[descripción]</em>, modalidad: <em>[híbrida/asincrónica]</em>. ¿El plan es viable para este contexto? ¿Hay escenarios que no estoy anticipando? Señala los vacíos sin reescribir el plan."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"¿Qué problemas pueden surgir al implementar un curso virtual?"</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Identifiqué estos riesgos de implementación para mi curso: <em>[escríbelos tú primero]</em>. ¿Son los más relevantes para este contexto <em>[audiencia y estructura]</em>? ¿Hay alguno crítico que no estoy viendo? No me los reescribas — solo señala lo que falta o lo que subestimaría."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente:</strong> ¿El plan que generó la IA es viable para tu audiencia real? ¿Asume recursos tecnológicos, tiempo o apoyo institucional que quizás no tienes? ¿El rol del facilitador que describe corresponde a lo que tú o tu cliente pueden realmente hacer? Ajusta todo lo que no encaje con tu contexto específico.
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente:</strong> La IA genera planes de implementación muy completos pero genéricos. Un plan que sirve para cualquier curso no sirve realmente para el tuyo. Cuanto más contexto le des — audiencia, institución, recursos disponibles — más útil será su propuesta.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVALUACIÓN -->
+    <div style="margin-bottom:1rem;">
+      <div class="trend-header th-story" style="border-radius:10px 10px 0 0;">
+        <div class="trend-emoji">📊</div>
+        <div>
+          <h3>Evaluación</h3>
+          <p>Diseñar cómo se valoraría si el curso funcionó — cerrar el ciclo ADDIE con evidencia</p>
+        </div>
+      </div>
+      <div class="trend-body">
+        <p style="font-size:0.85rem; margin-bottom:1.4rem;">En esta fase <strong>no evalúas el curso todavía, propones cómo lo evaluarías</strong>: qué evidencias recopilarías, con qué instrumentos, en qué momentos y qué harías con los resultados. La IA puede ayudarte a construir esa propuesta — pero definir qué importa medir en tu contexto es tu decisión.</p>
+
+        <div class="prompt-block">
+          <h4>Prompts para diseñar la propuesta de evaluación</h4>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Dame una rúbrica para evaluar mi curso."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Definí estos 3 criterios para mi rúbrica: <em>[escríbelos tú primero]</em>, alineados al objetivo: <em>[pégalo]</em> y a la evidencia: <em>[descríbela]</em>. Redacta descriptores observables para 4 niveles de cada criterio — sin adjetivos vagos. Yo validaré que correspondan a mi contexto antes de usarlos."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"¿Cómo sé si mi curso funcionó?"</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Diseñé este plan de evaluación: formativa: <em>[tus 2 indicadores]</em>, sumativa: <em>[tu indicador de cierre]</em>, satisfacción: <em>[tu pregunta]</em>. Objetivos: <em>[pégarlos]</em>, audiencia: <em>[descripción]</em>. ¿Cada elemento mide lo que dice medir? ¿La pregunta de satisfacción va más allá de '¿te gustó?'? Señala lo que cambiarías."</p>
+            </div>
+          </div>
+          <div class="prompt-row">
+            <div class="prompt-card prompt-bad">
+              <p class="prompt-label label-bad">⚠ Prompt problemático</p>
+              <p>"Diseña ítems de examen para mi módulo."</p>
+            </div>
+            <div class="prompt-card prompt-good">
+              <p class="prompt-label label-good">✓ Prompt con criterio pedagógico</p>
+              <p>"Basándote en este objetivo: <em>[pégalo]</em>, que corresponde al nivel de <em>[aplicación/análisis/evaluación]</em> en la Taxonomía de Bloom, genera 3 ítems de evaluación que no puedan responderse con solo memorizar. Incluye para cada ítem: el estímulo, la pregunta y la respuesta esperada."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="critique-box">
+          <strong>🧐 Lo que debes revisar críticamente:</strong> ¿Los instrumentos que propuso la IA miden aprendizaje real o solo participación? ¿Los descriptores de la rúbrica son lo suficientemente claros para que otro evaluador llegue a la misma conclusión que tú? ¿El plan de evaluación es viable dado tu contexto — tiempo, recursos, número de estudiantes?
+        </div>
+
+        <div class="warning-strip">
+          <div class="w-icon">🚨</div>
+          <div><strong>Trampa frecuente:</strong> La IA genera rúbricas con descriptores genéricos que parecen completos pero no distinguen bien entre niveles. Pídele siempre que evite adjetivos vagos y que cada nivel describa una conducta observable y diferenciable. Si un descriptor dice "el estudiante participa activamente", no sirve — ¿cómo se ve "activamente"?</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CHECKLIST FINAL -->
+  <section>
+    <p class="section-label">Antes de entregar</p>
+    <h2 class="section-title">Lista de verificación pedagógica</h2>
+    <ul class="checklist">
+      <li>El objetivo de aprendizaje es coherente con el análisis de audiencia y contexto de mi proyecto (no lo inventé ni lo delegué a la IA)</li>
+      <li>La tendencia elegida está integrada de forma visible y específica — no solo mencionada</li>
+      <li>La microsecuencia A–D–D tiene los tres momentos claramente diferenciados</li>
+      <li>Incluí chips de escenario ([SIN-IND], [SIN-COL], [ASI-IND] o [ASI-COL]) y % sincrónico/asincrónico</li>
+      <li>Mi tabla de analíticas tiene indicadores con umbrales y decisiones — no solo nombres de métricas</li>
+      <li>Identifiqué al menos 2 ajustes de accesibilidad concretos y viables para mi contexto</li>
+      <li><strong>Desarrollo:</strong> Los materiales que produje están alineados con el objetivo y la evidencia formativa de mi diseño previo</li>
+      <li><strong>Desarrollo:</strong> Las instrucciones son autocontenidas — funcionan sin que yo esté presente para explicarlas</li>
+      <li><strong>Desarrollo:</strong> Si usé IA para generar contenido, le di como contexto mi análisis y diseño — no empecé desde cero</li>
+      <li>La justificación pedagógica está en mis palabras, no copiada de la IA</li>
+      <li>Si usé IA, la declaré con formato APA completo (modelo, fecha, función, empresa, liga)</li>
+      <li>Releí el documento como si fuera la primera vez — ¿se entiende sin conocer mi proyecto?</li>
+    </ul>
+  </section>
+
+  <!-- CITA APA IA -->
+  <section>
+    <p class="section-label">Declaración de IA</p>
+    <h2 class="section-title">Cómo citar la IA que usaste</h2>
+    <div class="citation-box">
+      <h4>Formato requerido por la materia</h4>
+      <p>Apellido, N. y <code>Nombre del Modelo</code> (Año). <em>Función para la que fue empleada</em>. Empresa. URL permanente del chat</p>
+      <p style="margin-top:1rem; font-size:0.78rem; opacity:0.7;">Ejemplo:</p>
+      <p>García, M. y Claude Sonnet 4 (2025). <em>Generación de opciones de mecánicas de gamificación para actividad de diseño instruccional.</em> Anthropic. https://claude.ai/share/...</p>
+      <p style="margin-top:1rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; font-size:0.8rem; opacity:0.75;">
+        💡 <strong>Tip:</strong> La función no es el prompt — es para qué lo usaste: "generación de ideas", "revisión de redacción", "estructuración de secuencia didáctica", etc.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Guía de apoyo · Educación y Capacitación Virtual · Uso interno del curso
+</footer>
+
+<script>
+  function showPlantilla(id, btn, activeClass) {
+    document.querySelectorAll('.plantilla-panel').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('#plantilla-tabs button').forEach(b => {
+      b.classList.remove('active-gami','active-flip','active-story','active-adapt','active-analit');
+    });
+    document.getElementById('panel-' + id).classList.add('visible');
+    btn.classList.add(activeClass);
+  }
+
+  function showTrend(id, btn) {
+    document.querySelectorAll('.trend-panel').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('#trend-tabs button').forEach(b => {
+      b.classList.remove('active-gami', 'active-flip', 'active-story');
+    });
+    document.getElementById('panel-' + id).classList.add('visible');
+    if (id === 'gami') btn.classList.add('active-gami');
+    if (id === 'flip') btn.classList.add('active-flip');
+    if (id === 'story') btn.classList.add('active-story');
+  }
+</script>
+
+</body>
+</html>
